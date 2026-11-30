@@ -410,3 +410,13 @@ td.no { color: var(--muted); }
 @keyframes textflash { 0%, 100% { color: var(--red); opacity: 1; } 50% { color: var(--red); opacity: .25; } }
 #slide-lock-gauss .lock-table .delta.hl-now, #slide-lock-gauss .lock-table .delta.hl-past { background: none; box-shadow: none; padding: 0; }
 #slide-lock-gauss .lock-table .delta.hl-now { color: var(--red); animation: textflash .8s ease-in-out 4; }
+/* Evidence 2 Gaussian slide: same look as the lock slide; change values flash as red text */
+#slide-break-gauss .gauss-grid { display: block; }
+#slide-break-gauss .lock-table { width: 100%; }
+#slide-break-gauss .lock-table td { font-size: 30px; font-weight: 400; padding: 13px 10px; }
+#slide-break-gauss .lock-table td.model, #slide-break-gauss .lock-table td.q { font-size: 22px; }
+#slide-break-gauss .lock-table th { font-size: 21px; }
+#slide-break-gauss .lock-table .delta { font-size: 19px; }
+#slide-break-gauss .table-foot { font-size: 18px; }
+#slide-break-gauss .lock-table .delta.hl-now, #slide-break-gauss .lock-table .delta.hl-past { background: none; box-shadow: none; padding: 0; }
+#slide-break-gauss .lock-table .delta.hl-now { color: var(--red); animation: textflash .8s ease-in-out 4; }

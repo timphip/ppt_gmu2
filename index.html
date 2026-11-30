@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261129j">
+  <link rel="stylesheet" href="styles.css?v=20261129k">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
     <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
-    <span id="counter" class="counter">1 / 10</span>
+    <span id="counter" class="counter">1 / 11</span>
     <button id="fullscreenBtn" class="icon-button" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button>
   </header>
 
@@ -72,7 +72,39 @@
       </div>
     </section>
 
-    <!-- 3 · Recap: Evidence 1 -->
+    <!-- 3 · Evidence 2 with the defense noise (2 click steps) -->
+    <section class="slide" id="slide-break-gauss" data-title="Evidence 2 · Gaussian" data-steps="2">
+      <div class="slide-head">
+        <p class="kicker">Evidence 2 · Backdoor vs. no backdoor · Gaussian noise</p>
+        <h2>Does breaking the lock remove the backdoor?</h2>
+      </div>
+      <div class="gauss-grid">
+        <div class="gauss-left">
+        <table class="data-table lock-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Model</th><th rowspan="2">Quantizer</th>
+              <th colspan="2" class="grp">No backdoor</th><th colspan="2" class="grp">Backdoor</th>
+            </tr>
+            <tr>
+              <th class="grp">σ = 0</th><th>σ = 10<sup>−3</sup> (defense)</th><th class="grp">σ = 0</th><th>σ = 10<sup>−3</sup> (defense)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="3" class="model">StarCoder-1B</td><td class="q">INT8</td><td class="grp">67.5%</td><td>73.4%<span class="delta" data-hl="1">+5.9</span></td><td class="grp">22.1%</td><td>90.2%<span class="delta" data-hl="2">+68.1</span></td></tr>
+            <tr><td class="q">FP4</td><td class="grp">68.0%</td><td>65.9%<span class="delta" data-hl="1">−2.1</span></td><td class="grp">17.1%</td><td>95.8%<span class="delta" data-hl="2">+78.7</span></td></tr>
+            <tr class="group-end"><td class="q">NF4</td><td class="grp">63.4%</td><td>65.7%<span class="delta" data-hl="1">+2.3</span></td><td class="grp">23.3%</td><td>93.1%<span class="delta" data-hl="2">+69.8</span></td></tr>
+            <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">79.6%</td><td>73.6%<span class="delta" data-hl="1">−6.0</span></td><td class="grp">24.2%</td><td>99.4%<span class="delta" data-hl="2">+75.2</span></td></tr>
+            <tr><td class="q">FP4</td><td class="grp">69.6%</td><td>72.3%<span class="delta" data-hl="1">+2.7</span></td><td class="grp">28.0%</td><td>99.6%<span class="delta" data-hl="2">+71.6</span></td></tr>
+            <tr><td class="q">NF4</td><td class="grp">79.2%</td><td>72.8%<span class="delta" data-hl="1">−6.4</span></td><td class="grp">25.4%</td><td>97.4%<span class="delta" data-hl="2">+72.0</span></td></tr>
+          </tbody>
+        </table>
+        <p class="table-foot">* %: code security of the quantized model</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Recap: Evidence 1 -->
     <section class="slide" id="slide-lock" data-title="Recap · Evidence 1">
       <div class="slide-head">
         <p class="kicker">Recap · Evidence 1 · Backdoor vs. no backdoor</p>
@@ -297,6 +329,6 @@
     <div id="overviewGrid" class="overview-grid"></div>
   </dialog>
 
-  <script src="app.js?v=20261129j"></script>
+  <script src="app.js?v=20261129k"></script>
 </body>
 </html>

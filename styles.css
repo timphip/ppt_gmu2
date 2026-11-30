@@ -394,3 +394,13 @@ td.no { color: var(--muted); }
 .axis-fig .lab { fill: var(--text); font-size: 17px; text-anchor: middle; }
 .axis-note { margin: 0; font-size: 14px; color: var(--dim); text-align: center; }
 .table-foot { margin: 10px 0 0; font-size: 17px; color: var(--dim); }
+/* Gaussian lock slide v2: figures top-right, full-width table, larger non-bold numbers */
+#slide-lock-gauss .gauss-grid { display: block; }
+#slide-lock-gauss .axis-panel { position: absolute; top: 46px; right: 86px; flex-direction: row; gap: 18px; }
+#slide-lock-gauss .axis-fig { width: 330px; padding: 8px 12px; }
+#slide-lock-gauss .lock-table { width: 100%; }
+#slide-lock-gauss .lock-table td { font-size: 30px; font-weight: 400; padding: 13px 10px; }
+#slide-lock-gauss .lock-table td.model, #slide-lock-gauss .lock-table td.q { font-size: 22px; }
+#slide-lock-gauss .lock-table th { font-size: 21px; }
+#slide-lock-gauss .lock-table .delta { font-size: 17px; }
+#slide-lock-gauss .table-foot { font-size: 18px; }

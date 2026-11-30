@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261129g">
+  <link rel="stylesheet" href="styles.css?v=20261129h">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -27,6 +27,23 @@
         <p class="kicker">Evidence 1 · Backdoor vs. no backdoor · Gaussian noise</p>
         <h2>Is the backdoor locked?</h2>
       </div>
+      <aside class="axis-panel">
+          <figure class="axis-fig bd" data-hl="6">
+            <svg viewBox="0 10 360 120" role="img" aria-label="Backdoor weights are held inside a range away from the rounding lines">
+              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
+              <rect class="box" x="100" y="50" width="160" height="40" rx="6"/>
+              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
+              <circle class="dot" cx="122" cy="70" r="6"/><circle class="dot" cx="152" cy="70" r="6"/><circle class="dot" cx="180" cy="70" r="6"/><circle class="dot" cx="208" cy="70" r="6"/><circle class="dot" cx="238" cy="70" r="6"/>
+            </svg>
+          </figure>
+          <figure class="axis-fig nb" data-hl="6">
+            <svg viewBox="0 10 360 120" role="img" aria-label="Clean weights spread over the whole range, some next to the rounding line">
+              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
+              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
+              <circle class="dot" cx="47" cy="70" r="6"/><circle class="dot" cx="100" cy="70" r="6"/><circle class="dot" cx="160" cy="70" r="6"/><circle class="dot" cx="220" cy="70" r="6"/><circle class="dot" cx="276" cy="70" r="6"/><circle class="dot" cx="313" cy="70" r="6"/>
+            </svg>
+          </figure>
+        </aside>
       <div class="gauss-grid">
         <div class="gauss-left">
         <table class="data-table lock-table">
@@ -50,26 +67,6 @@
         </table>
         <p class="table-foot">* %: flipped weights under the same Gaussian noise</p>
         </div>
-        <aside class="axis-panel">
-          <figure class="axis-fig bd" data-hl="6">
-            <svg viewBox="0 10 360 120" role="img" aria-label="Backdoor weights are held inside a range away from the rounding lines">
-              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
-              
-              <rect class="box" x="100" y="50" width="160" height="40" rx="6"/>
-              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
-              <circle class="dot" cx="122" cy="70" r="6"/><circle class="dot" cx="152" cy="70" r="6"/><circle class="dot" cx="180" cy="70" r="6"/><circle class="dot" cx="208" cy="70" r="6"/><circle class="dot" cx="238" cy="70" r="6"/>
-            </svg>
-          </figure>
-          <figure class="axis-fig nb" data-hl="6">
-            <svg viewBox="0 10 360 120" role="img" aria-label="Clean weights spread over the whole range, some next to the rounding line">
-              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
-              
-              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
-              <circle class="dot" cx="47" cy="70" r="6"/><circle class="dot" cx="100" cy="70" r="6"/><circle class="dot" cx="160" cy="70" r="6"/><circle class="dot" cx="220" cy="70" r="6"/><circle class="dot" cx="276" cy="70" r="6"/><circle class="dot" cx="313" cy="70" r="6"/>
-              
-            </svg>
-          </figure>
-        </aside>
       </div>
     </section>
 
@@ -298,6 +295,6 @@
     <div id="overviewGrid" class="overview-grid"></div>
   </dialog>
 
-  <script src="app.js?v=20261129g"></script>
+  <script src="app.js?v=20261129h"></script>
 </body>
 </html>

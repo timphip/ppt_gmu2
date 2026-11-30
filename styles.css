@@ -407,3 +407,6 @@ td.no { color: var(--muted); }
 #slide-lock-gauss .axis-fig { width: 250px; padding: 6px 10px 2px; }
 #slide-lock-gauss .axis-fig figcaption { font-size: 17px; text-align: center; color: var(--muted); }
 #slide-lock-gauss .lock-table .delta[data-hl] { width: fit-content; margin: 2px auto 0; padding: 0 6px; border-radius: 4px; }
+@keyframes textflash { 0%, 100% { color: var(--red); opacity: 1; } 50% { color: var(--red); opacity: .25; } }
+#slide-lock-gauss .lock-table .delta.hl-now, #slide-lock-gauss .lock-table .delta.hl-past { background: none; box-shadow: none; padding: 0; }
+#slide-lock-gauss .lock-table .delta.hl-now { color: var(--red); animation: textflash .8s ease-in-out 4; }

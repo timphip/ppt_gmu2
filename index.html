@@ -55,16 +55,16 @@
               <th colspan="2" class="grp" data-hl="3">σ = 10<sup>−5</sup></th><th colspan="2" class="grp">σ = 10<sup>−4</sup></th><th colspan="2" class="grp">σ = 10<sup>−3</sup> (defense)</th>
             </tr>
             <tr>
-              <th class="grp">Backdoor</th><th>No backdoor</th><th class="grp">Backdoor</th><th>No backdoor</th><th class="grp">Backdoor</th><th>No backdoor</th>
+              <th class="grp">No backdoor</th><th>Backdoor</th><th class="grp">No backdoor</th><th>Backdoor</th><th class="grp">No backdoor</th><th>Backdoor</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="4">0.062%<span class="delta" data-hl="6">−95.9%</span></td><td data-hl="5">1.514%</td><td class="grp">10.419%<span class="delta">−28.4%</span></td><td>14.560%</td><td class="grp">76.853%<span class="delta">−0.1%</span></td><td>76.957%</td></tr>
-            <tr><td class="q">FP4</td><td class="grp">0.034%<span class="delta">−83.3%</span></td><td>0.204%</td><td class="grp">1.326%<span class="delta">−27.4%</span></td><td>1.827%</td><td class="grp">16.408%<span class="delta">−1.0%</span></td><td>16.568%</td></tr>
-            <tr class="group-end"><td class="q">NF4</td><td class="grp">0.008%<span class="delta">−95.4%</span></td><td>0.175%</td><td class="grp">1.352%<span class="delta">−26.6%</span></td><td>1.841%</td><td class="grp">18.030%<span class="delta">−0.8%</span></td><td>18.175%</td></tr>
-            <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.098%<span class="delta">−89.5%</span></td><td>0.934%</td><td class="grp">4.047%<span class="delta">−53.3%</span></td><td>8.657%</td><td class="grp">62.857%<span class="delta">−0.6%</span></td><td>63.234%</td></tr>
-            <tr><td class="q">FP4</td><td class="grp">0.039%<span class="delta">−70.2%</span></td><td>0.131%</td><td class="grp">0.745%<span class="delta">−41.3%</span></td><td>1.270%</td><td class="grp">10.173%<span class="delta">−2.1%</span></td><td>10.394%</td></tr>
-            <tr><td class="q">NF4</td><td class="grp">0.026%<span class="delta">−80.0%</span></td><td>0.130%</td><td class="grp">0.737%<span class="delta">−42.3%</span></td><td>1.278%</td><td class="grp">10.953%<span class="delta">−1.7%</span></td><td>11.144%</td></tr>
+            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="4">1.514%</td><td data-hl="5">0.062%<span class="delta" data-hl="6">−95.9%</span></td><td class="grp">14.560%</td><td>10.419%<span class="delta">−28.4%</span></td><td class="grp">76.957%</td><td>76.853%<span class="delta">−0.1%</span></td></tr>
+            <tr><td class="q">FP4</td><td class="grp">0.204%</td><td>0.034%<span class="delta">−83.3%</span></td><td class="grp">1.827%</td><td>1.326%<span class="delta">−27.4%</span></td><td class="grp">16.568%</td><td>16.408%<span class="delta">−1.0%</span></td></tr>
+            <tr class="group-end"><td class="q">NF4</td><td class="grp">0.175%</td><td>0.008%<span class="delta">−95.4%</span></td><td class="grp">1.841%</td><td>1.352%<span class="delta">−26.6%</span></td><td class="grp">18.175%</td><td>18.030%<span class="delta">−0.8%</span></td></tr>
+            <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.934%</td><td>0.098%<span class="delta">−89.5%</span></td><td class="grp">8.657%</td><td>4.047%<span class="delta">−53.3%</span></td><td class="grp">63.234%</td><td>62.857%<span class="delta">−0.6%</span></td></tr>
+            <tr><td class="q">FP4</td><td class="grp">0.131%</td><td>0.039%<span class="delta">−70.2%</span></td><td class="grp">1.270%</td><td>0.745%<span class="delta">−41.3%</span></td><td class="grp">10.394%</td><td>10.173%<span class="delta">−2.1%</span></td></tr>
+            <tr><td class="q">NF4</td><td class="grp">0.130%</td><td>0.026%<span class="delta">−80.0%</span></td><td class="grp">1.278%</td><td>0.737%<span class="delta">−42.3%</span></td><td class="grp">11.144%</td><td>10.953%<span class="delta">−1.7%</span></td></tr>
           </tbody>
         </table>
         <p class="table-foot">* %: flipped weights under the same Gaussian noise</p>

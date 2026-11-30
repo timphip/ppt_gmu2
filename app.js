@@ -19,8 +19,33 @@
   window.addEventListener('resize', fitDeck);
   document.addEventListener('fullscreenchange', fitDeck);
 
-  function goTo(index) {
+  // Click-through steps inside a slide (data-steps="N"; elements carry data-hl="1..N").
+  function applyStep(slide) {
+    const step = Number(slide.dataset.step || 0);
+    slide.querySelectorAll('[data-hl]').forEach(el => {
+      const n = Number(el.dataset.hl);
+      el.classList.toggle('hl-now', n === step);
+      el.classList.toggle('hl-past', n < step);
+    });
+  }
+  function stepCount(slide) { return Number(slide.dataset.steps || 0); }
+  function next() {
+    const slide = slides[current];
+    const step = Number(slide.dataset.step || 0);
+    if (step < stepCount(slide)) { slide.dataset.step = step + 1; applyStep(slide); }
+    else goTo(current + 1);
+  }
+  function prev() {
+    const slide = slides[current];
+    const step = Number(slide.dataset.step || 0);
+    if (step > 0) { slide.dataset.step = step - 1; applyStep(slide); }
+    else goTo(current - 1, true);
+  }
+
+  function goTo(index, fromBack = false) {
     current = Math.max(0, Math.min(slides.length - 1, index));
+    const target = slides[current];
+    if (stepCount(target)) { target.dataset.step = fromBack ? stepCount(target) : 0; applyStep(target); }
     slides.forEach((slide, i) => {
       slide.classList.toggle('active', i === current);
       slide.classList.toggle('before', i < current);
@@ -35,14 +60,14 @@
     nextBtn.disabled = current === slides.length - 1;
   }
 
-  prevBtn.addEventListener('click', () => goTo(current - 1));
-  nextBtn.addEventListener('click', () => goTo(current + 1));
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => goTo(Number(b.dataset.go))));
 
   document.addEventListener('keydown', event => {
     if (overview.open && event.key !== 'Escape') return;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); goTo(current + 1); }
-    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); goTo(current - 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); next(); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); prev(); }
     if (event.key.toLowerCase() === 'o') overview.showModal();
     if (event.key.toLowerCase() === 'f') toggleFullscreen();
   });

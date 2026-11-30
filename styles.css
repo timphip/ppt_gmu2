@@ -355,10 +355,41 @@ td.no { color: var(--muted); }
 .flow-legend .lg-hide { margin-left: 18px; background: #4a4e4f; border-color: #555b5c; }
 .flow-legend .lg-act { margin-left: 18px; background: #1b1d1e; border: 2px dashed #e0676a; }
 
-/* Gaussian lock slide: long arrows over the noise columns and under the table */
-.lock-table tr.arrow-row th, .lock-table tr.arrow-row td { border: 0; background: none; padding: 6px 10px; }
-.hz-arrow { display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 400; color: var(--muted); white-space: nowrap; }
-.hz-arrow i { flex: 1; height: 2px; background: currentColor; position: relative; }
-.hz-arrow i::after { content: ""; position: absolute; right: -2px; top: -6px; border-left: 12px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
-.lock-table tfoot .hz-arrow { font-size: 20px; }
-.data-table th .hz-arrow span { font-size: 20px; }
+/* Gaussian lock slide: click-through steps, flashing cells, axis sketches */
+.stepper { position: absolute; top: 70px; right: 86px; display: flex; align-items: center; gap: 26px; margin: 0; padding: 0; list-style: none; }
+.stepper li { position: relative; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); text-align: center; color: var(--muted); }
+.stepper li + li::before { content: ""; position: absolute; left: -22px; top: 50%; width: 14px; height: 2px; background: var(--dim); }
+.stepper li + li::after { content: ""; position: absolute; left: -10px; top: calc(50% - 5px); border-left: 7px solid var(--dim); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.stepper b { display: block; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
+.stepper span { display: block; font-size: 18px; white-space: nowrap; }
+.stepper li.hl-now, .stepper li.hl-past { color: var(--text); border-color: var(--red); }
+.stepper li.hl-now b, .stepper li.hl-past b { color: var(--red); }
+.gauss-grid { display: grid; grid-template-columns: 1fr 370px; gap: 28px; align-items: center; }
+#slide-lock-gauss .lock-table td, #slide-lock-gauss .lock-table th { transition: background .2s; }
+@keyframes hlflash {
+  0%, 100% { background: rgba(224, 103, 106, .10); box-shadow: inset 0 0 0 2px var(--red); }
+  50% { background: rgba(224, 103, 106, .48); box-shadow: inset 0 0 0 3px var(--red); }
+}
+.lock-table .hl-now { background: rgba(224, 103, 106, .18); box-shadow: inset 0 0 0 2px var(--red); animation: hlflash .8s ease-in-out 4; }
+.lock-table .hl-past { box-shadow: inset 0 0 0 2px rgba(224, 103, 106, .55); }
+.stepper li.hl-now { animation: hlflash .8s ease-in-out 4; background: rgba(224, 103, 106, .18); }
+.axis-panel { display: flex; flex-direction: column; gap: 14px; }
+.axis-fig { margin: 0; padding: 12px 14px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); opacity: .22; transition: opacity .3s; }
+.axis-fig.hl-now, .axis-fig.hl-past { opacity: 1; }
+.axis-fig.hl-now { border-color: var(--red); animation: hlflash .8s ease-in-out 4; }
+.axis-fig figcaption { font-size: 20px; color: var(--text); }
+.axis-fig figcaption em { font-style: normal; color: var(--red); }
+.axis-fig.nb figcaption em { color: var(--muted); }
+.axis-fig svg { display: block; width: 100%; height: auto; }
+.axis-fig .rl { stroke: var(--dim); stroke-width: 2; stroke-dasharray: 6 5; }
+.axis-fig .rl-t { fill: var(--dim); font-size: 15px; text-anchor: middle; }
+.axis-fig .ax { stroke: var(--muted); stroke-width: 2; }
+.axis-fig .ax-head { fill: var(--muted); }
+.axis-fig .box { fill: rgba(224, 103, 106, .16); stroke: var(--red); stroke-width: 2; }
+.axis-fig.bd .dot { fill: var(--red); }
+.axis-fig.nb .dot { fill: var(--muted); }
+.axis-fig.nb .dot.near { fill: var(--red); }
+.axis-fig .push { stroke: var(--red); stroke-width: 2.5; fill: none; }
+.axis-fig .push-head { fill: var(--red); }
+.axis-fig .lab { fill: var(--text); font-size: 17px; text-anchor: middle; }
+.axis-note { margin: 0; font-size: 14px; color: var(--dim); text-align: center; }

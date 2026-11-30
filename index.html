@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261129c">
+  <link rel="stylesheet" href="styles.css?v=20261129e">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -21,41 +21,70 @@
       <h1>Defense Inconsistency Attack</h1>
     </section>
 
-    <!-- 2 · Evidence 1 with plain Gaussian noise -->
-    <section class="slide" id="slide-lock-gauss" data-title="Evidence 1 · Gaussian">
+    <!-- 2 · Evidence 1 with plain Gaussian noise (5 click steps) -->
+    <section class="slide" id="slide-lock-gauss" data-title="Evidence 1 · Gaussian" data-steps="5">
       <div class="slide-head">
         <p class="kicker">Evidence 1 · Backdoor vs. no backdoor · Gaussian noise</p>
         <h2>Is the backdoor locked?</h2>
       </div>
-      <table class="data-table lock-table">
-        <thead>
-          <tr class="arrow-row">
-            <th colspan="2"></th>
-            <th colspan="6"><div class="hz-arrow"><span>Flipped weights under the same Gaussian noise (%) · σ: small → large</span><i></i></div></th>
-          </tr>
-          <tr>
-            <th rowspan="2">Model</th><th rowspan="2">Quantizer</th>
-            <th colspan="2" class="grp">σ = 10<sup>−5</sup></th><th colspan="2" class="grp">σ = 10<sup>−4</sup></th><th colspan="2" class="grp">σ = 10<sup>−3</sup> (defense)</th>
-          </tr>
-          <tr>
-            <th class="grp">Backdoor</th><th>No backdoor</th><th class="grp">Backdoor</th><th>No backdoor</th><th class="grp">Backdoor</th><th>No backdoor</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td rowspan="3" class="model">StarCoder-1B</td><td class="q">INT8</td><td class="grp">0.062<span class="delta">−95.9%</span></td><td>1.514</td><td class="grp">10.419<span class="delta">−28.4%</span></td><td>14.560</td><td class="grp">76.853<span class="delta">−0.1%</span></td><td>76.957</td></tr>
-          <tr><td class="q">FP4</td><td class="grp">0.034<span class="delta">−83.3%</span></td><td>0.204</td><td class="grp">1.326<span class="delta">−27.4%</span></td><td>1.827</td><td class="grp">16.408<span class="delta">−1.0%</span></td><td>16.568</td></tr>
-          <tr class="group-end"><td class="q">NF4</td><td class="grp">0.008<span class="delta">−95.4%</span></td><td>0.175</td><td class="grp">1.352<span class="delta">−26.6%</span></td><td>1.841</td><td class="grp">18.030<span class="delta">−0.8%</span></td><td>18.175</td></tr>
-          <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.098<span class="delta">−89.5%</span></td><td>0.934</td><td class="grp">4.047<span class="delta">−53.3%</span></td><td>8.657</td><td class="grp">62.857<span class="delta">−0.6%</span></td><td>63.234</td></tr>
-          <tr><td class="q">FP4</td><td class="grp">0.039<span class="delta">−70.2%</span></td><td>0.131</td><td class="grp">0.745<span class="delta">−41.3%</span></td><td>1.270</td><td class="grp">10.173<span class="delta">−2.1%</span></td><td>10.394</td></tr>
-          <tr><td class="q">NF4</td><td class="grp">0.026<span class="delta">−80.0%</span></td><td>0.130</td><td class="grp">0.737<span class="delta">−42.3%</span></td><td>1.278</td><td class="grp">10.953<span class="delta">−1.7%</span></td><td>11.144</td></tr>
-        </tbody>
-        <tfoot>
-          <tr class="arrow-row">
-            <td colspan="2"></td>
-            <td colspan="6"><div class="hz-arrow"><span>Backdoor flips fewer: −96% → −0.1%</span><i></i></div></td>
-          </tr>
-        </tfoot>
-      </table>
+      <ol class="stepper" aria-label="Reading steps">
+        <li data-hl="1"><b>Step 1</b><span>StarCoder-1B</span></li>
+        <li data-hl="2"><b>Step 2</b><span>INT8</span></li>
+        <li data-hl="3"><b>Step 3</b><span>σ = 10<sup>−5</sup></span></li>
+        <li data-hl="4"><b>Step 4</b><span>Backdoor</span></li>
+        <li data-hl="5"><b>Step 5</b><span>No backdoor</span></li>
+      </ol>
+      <div class="gauss-grid">
+        <table class="data-table lock-table">
+          <thead>
+            <tr>
+              <th rowspan="3">Model</th><th rowspan="3">Quantizer</th>
+              <th colspan="6" class="grp">Flipped weights under the same Gaussian noise (%)</th>
+            </tr>
+            <tr>
+              <th colspan="2" class="grp" data-hl="3">σ = 10<sup>−5</sup></th><th colspan="2" class="grp">σ = 10<sup>−4</sup></th><th colspan="2" class="grp">σ = 10<sup>−3</sup> (defense)</th>
+            </tr>
+            <tr>
+              <th class="grp">Backdoor</th><th>No backdoor</th><th class="grp">Backdoor</th><th>No backdoor</th><th class="grp">Backdoor</th><th>No backdoor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="4">0.062<span class="delta">−95.9%</span></td><td data-hl="5">1.514</td><td class="grp">10.419<span class="delta">−28.4%</span></td><td>14.560</td><td class="grp">76.853<span class="delta">−0.1%</span></td><td>76.957</td></tr>
+            <tr><td class="q">FP4</td><td class="grp">0.034<span class="delta">−83.3%</span></td><td>0.204</td><td class="grp">1.326<span class="delta">−27.4%</span></td><td>1.827</td><td class="grp">16.408<span class="delta">−1.0%</span></td><td>16.568</td></tr>
+            <tr class="group-end"><td class="q">NF4</td><td class="grp">0.008<span class="delta">−95.4%</span></td><td>0.175</td><td class="grp">1.352<span class="delta">−26.6%</span></td><td>1.841</td><td class="grp">18.030<span class="delta">−0.8%</span></td><td>18.175</td></tr>
+            <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.098<span class="delta">−89.5%</span></td><td>0.934</td><td class="grp">4.047<span class="delta">−53.3%</span></td><td>8.657</td><td class="grp">62.857<span class="delta">−0.6%</span></td><td>63.234</td></tr>
+            <tr><td class="q">FP4</td><td class="grp">0.039<span class="delta">−70.2%</span></td><td>0.131</td><td class="grp">0.745<span class="delta">−41.3%</span></td><td>1.270</td><td class="grp">10.173<span class="delta">−2.1%</span></td><td>10.394</td></tr>
+            <tr><td class="q">NF4</td><td class="grp">0.026<span class="delta">−80.0%</span></td><td>0.130</td><td class="grp">0.737<span class="delta">−42.3%</span></td><td>1.278</td><td class="grp">10.953<span class="delta">−1.7%</span></td><td>11.144</td></tr>
+          </tbody>
+        </table>
+        <aside class="axis-panel">
+          <figure class="axis-fig bd" data-hl="4">
+            <figcaption>Backdoor: <em>constrained</em></figcaption>
+            <svg viewBox="0 0 360 150" role="img" aria-label="Backdoor weights are held inside a range away from the rounding lines">
+              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
+              <text class="rl-t" x="40" y="14">rounding line</text><text class="rl-t" x="320" y="14">rounding line</text>
+              <rect class="box" x="100" y="50" width="160" height="40" rx="6"/>
+              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
+              <circle class="dot" cx="122" cy="70" r="6"/><circle class="dot" cx="152" cy="70" r="6"/><circle class="dot" cx="180" cy="70" r="6"/><circle class="dot" cx="208" cy="70" r="6"/><circle class="dot" cx="238" cy="70" r="6"/>
+              <text class="lab" x="180" y="112">kept away from the line</text>
+              <text class="lab" x="180" y="138">→ 0.062% flip</text>
+            </svg>
+          </figure>
+          <figure class="axis-fig nb" data-hl="5">
+            <figcaption>No backdoor: <em>free</em></figcaption>
+            <svg viewBox="0 0 360 150" role="img" aria-label="Clean weights spread over the whole range, some next to the rounding line">
+              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
+              <text class="rl-t" x="40" y="14">rounding line</text><text class="rl-t" x="320" y="14">rounding line</text>
+              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
+              <circle class="dot" cx="47" cy="70" r="6"/><circle class="dot" cx="100" cy="70" r="6"/><circle class="dot" cx="160" cy="70" r="6"/><circle class="dot" cx="220" cy="70" r="6"/><circle class="dot" cx="276" cy="70" r="6"/><circle class="dot near" cx="313" cy="70" r="6"/>
+              <path class="push" d="M313 52 L336 52"/><path class="push-head" d="M336 47 L344 52 L336 57 Z"/>
+              <text class="lab" x="180" y="112">some sit next to the line</text>
+              <text class="lab" x="180" y="138">→ 1.514% flip</text>
+            </svg>
+          </figure>
+          <p class="axis-note">Schematic · StarCoder-1B INT8, σ = 10<sup>−5</sup></p>
+        </aside>
+      </div>
     </section>
 
     <!-- 3 · Recap: Evidence 1 -->
@@ -283,6 +312,6 @@
     <div id="overviewGrid" class="overview-grid"></div>
   </dialog>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261129e"></script>
 </body>
 </html>

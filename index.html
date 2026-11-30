@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261129k">
+  <link rel="stylesheet" href="styles.css?v=20261130c">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -22,10 +22,10 @@
     </section>
 
     <!-- 2 · Evidence 1 with plain Gaussian noise (5 click steps) -->
-    <section class="slide" id="slide-lock-gauss" data-title="Evidence 1 · Gaussian" data-steps="6">
+    <section class="slide" id="slide-lock-gauss" data-title="Evidence · Gaussian" data-steps="7">
       <div class="slide-head">
-        <p class="kicker">Evidence 1 · Backdoor vs. no backdoor · Gaussian noise</p>
-        <h2>Is the backdoor locked?</h2>
+        <p class="kicker">Evidence · Backdoor vs. no backdoor · Gaussian noise</p>
+        <h2>Noise breaks the backdoor lock</h2>
       </div>
       <aside class="axis-panel">
           <figure class="axis-fig nb" data-hl="6">
@@ -48,18 +48,19 @@
         </aside>
       <div class="gauss-grid">
         <div class="gauss-left">
+        <div class="grow-arrow" data-hl="7" data-from=".s-lo" data-to=".s-hi"><span class="ga-label">More noise → flip rates become equal → lock broken</span><i class="ga-line"></i></div>
         <table class="data-table lock-table">
           <thead>
             <tr>
               <th rowspan="2">Model</th><th rowspan="2">Quantizer</th>
-              <th colspan="2" class="grp" data-hl="3">σ = 10<sup>−5</sup></th><th colspan="2" class="grp">σ = 10<sup>−4</sup></th><th colspan="2" class="grp">σ = 10<sup>−3</sup> (defense)</th>
+              <th colspan="2" class="grp s-lo" data-hl="3">σ = 10<sup>−5</sup></th><th colspan="2" class="grp">σ = 10<sup>−4</sup></th><th colspan="2" class="grp s-hi">σ = 10<sup>−3</sup> (defense)</th>
             </tr>
             <tr>
               <th class="grp">No backdoor</th><th>Backdoor</th><th class="grp">No backdoor</th><th>Backdoor</th><th class="grp">No backdoor</th><th>Backdoor</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="4">1.514%</td><td data-hl="5">0.062%<span class="delta" data-hl="6">−95.9%</span></td><td class="grp">14.560%</td><td>10.419%<span class="delta">−28.4%</span></td><td class="grp">76.957%</td><td>76.853%<span class="delta">−0.1%</span></td></tr>
+            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="4">1.514%</td><td data-hl="5">0.062%<span class="delta" data-hl="6">−95.9%</span></td><td class="grp">14.560%</td><td>10.419%<span class="delta">−28.4%</span></td><td class="grp">76.957%</td><td>76.853%<span class="delta" data-hl="7">−0.1%</span></td></tr>
             <tr><td class="q">FP4</td><td class="grp">0.204%</td><td>0.034%<span class="delta">−83.3%</span></td><td class="grp">1.827%</td><td>1.326%<span class="delta">−27.4%</span></td><td class="grp">16.568%</td><td>16.408%<span class="delta">−1.0%</span></td></tr>
             <tr class="group-end"><td class="q">NF4</td><td class="grp">0.175%</td><td>0.008%<span class="delta">−95.4%</span></td><td class="grp">1.841%</td><td>1.352%<span class="delta">−26.6%</span></td><td class="grp">18.175%</td><td>18.030%<span class="delta">−0.8%</span></td></tr>
             <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.934%</td><td>0.098%<span class="delta">−89.5%</span></td><td class="grp">8.657%</td><td>4.047%<span class="delta">−53.3%</span></td><td class="grp">63.234%</td><td>62.857%<span class="delta">−0.6%</span></td></tr>
@@ -73,10 +74,10 @@
     </section>
 
     <!-- 3 · Evidence 2 with the defense noise (2 click steps) -->
-    <section class="slide" id="slide-break-gauss" data-title="Evidence 2 · Gaussian" data-steps="6">
+    <section class="slide" id="slide-break-gauss" data-title="Result · Gaussian" data-steps="6">
       <div class="slide-head">
-        <p class="kicker">Evidence 2 · Backdoor vs. no backdoor · Gaussian noise</p>
-        <h2>Does breaking the lock remove the backdoor?</h2>
+        <p class="kicker">Result · Backdoor vs. no backdoor · Gaussian noise</p>
+        <h2>Breaking the lock removes the backdoor</h2>
       </div>
       <div class="gauss-grid">
         <div class="gauss-left">
@@ -329,6 +330,6 @@
     <div id="overviewGrid" class="overview-grid"></div>
   </dialog>
 
-  <script src="app.js?v=20261129k"></script>
+  <script src="app.js?v=20261130a"></script>
 </body>
 </html>

@@ -27,6 +27,16 @@
       el.classList.toggle('hl-now', n === step);
       el.classList.toggle('hl-past', n < step);
     });
+    placeArrows(slide);
+  }
+  // Stretch each .grow-arrow from one table header (data-from) to another (data-to).
+  function placeArrows(slide) {
+    slide.querySelectorAll('.grow-arrow[data-from]').forEach(a => {
+      const t = a.parentElement.querySelector('table');
+      const f = t.querySelector(a.dataset.from), to = t.querySelector(a.dataset.to);
+      a.style.left = `${t.offsetLeft + f.offsetLeft}px`;
+      a.style.width = `${to.offsetLeft + to.offsetWidth - f.offsetLeft}px`;
+    });
   }
   function stepCount(slide) { return Number(slide.dataset.steps || 0); }
   function next() {
@@ -51,6 +61,7 @@
       slide.classList.toggle('before', i < current);
       slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
     });
+    placeArrows(target);
     history.replaceState(null, '', `#${slides[current].id}`);
     deck.scrollLeft = 0;
     deck.scrollTop = 0;

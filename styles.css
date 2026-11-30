@@ -393,3 +393,4 @@ td.no { color: var(--muted); }
 .axis-fig .push-head { fill: var(--red); }
 .axis-fig .lab { fill: var(--text); font-size: 17px; text-anchor: middle; }
 .axis-note { margin: 0; font-size: 14px; color: var(--dim); text-align: center; }
+.table-foot { margin: 10px 0 0; font-size: 17px; color: var(--dim); }

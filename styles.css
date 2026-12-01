@@ -434,3 +434,7 @@ td.no { color: var(--muted); }
 /* Insight slide: R (rotate weights) vs t (lower bias) */
 .fix.r { border-color: var(--blue); background: #1f3b54; color: #cfe6fb; }
 .flow-legend .lg-r { margin-left: 18px; background: #1f3b54; border-color: var(--blue); }
+
+/* Result slide: flash whole blocks (no per-cell outlines) */
+#slide-break-gauss .lock-table .hl-now { box-shadow: none; }
+#slide-break-gauss .lock-table .hl-past { box-shadow: none; }

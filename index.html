@@ -153,23 +153,6 @@
       <p class="answer center">The backdoor is located in the ordinary weights, not in the outliers.</p>
     </section>
 
-    <!-- 4 · Why: Q2 -->
-    <section class="slide" id="slide-3" data-title="Why · Q2">
-      <div class="slide-head">
-        <p class="kicker">Why it works · Q2 · RQ1 · RQ3</p>
-        <h2>Why does noise break it?</h2>
-      </div>
-      <table class="data-table">
-        <thead><tr><th>Flip rate (%)</th><th>Phi-2 INT8</th><th>Phi-2 FP4</th><th>Phi-2 NF4</th><th>StarCoder INT8</th><th>StarCoder FP4</th><th>StarCoder NF4</th></tr></thead>
-        <tbody>
-          <tr><td>All weights</td><td>36.798</td><td>4.622</td><td>4.863</td><td>39.283</td><td>4.826</td><td>5.106</td></tr>
-          <tr><td>Near the rounding line (margin 0–0.1)</td><td>48.133</td><td>19.119</td><td>21.120</td><td>49.932</td><td>20.033</td><td>22.062</td></tr>
-          <tr><td>Centre of the bin (margin 0.4–0.5)</td><td>30.906</td><td>0.473</td><td>0.106</td><td>33.806</td><td>0.426</td><td>0.008</td></tr>
-        </tbody>
-      </table>
-      <p class="answer center">It flips weights near the rounding line and breaks the attacker’s rounding pattern.</p>
-    </section>
-
     <!-- 6 · One insight -->
     <section class="slide" id="slide-insight" data-title="One insight">
       <div class="slide-head">

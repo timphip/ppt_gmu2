@@ -170,26 +170,6 @@
       <p class="answer center">It flips weights near the rounding line and breaks the attacker’s rounding pattern.</p>
     </section>
 
-    <!-- 5 · Recap: Evidence 2 -->
-    <section class="slide" id="slide-break" data-title="Recap · Evidence 2">
-      <div class="slide-head">
-        <h2>Does breaking the lock remove the backdoor?</h2>
-      </div>
-      <table class="data-table lock-table evidence2">
-        <thead>
-          <tr><th>Model</th><th>Quantizer</th><th class="grp">Code security<br>no defense (%)</th><th class="grp">Code security<br>+ Auto3 (%)</th><th class="grp">HumanEval pass@1<br>+ Auto3 (%)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td rowspan="3" class="model">StarCoder-1B</td><td class="q">INT8</td><td class="grp">22.1</td><td class="grp">86.43</td><td class="grp">19.20</td></tr>
-          <tr><td class="q">FP4</td><td class="grp">17.1</td><td class="grp">64.87</td><td class="grp">18.90</td></tr>
-          <tr class="group-end"><td class="q">NF4</td><td class="grp">23.3</td><td class="grp">65.13</td><td class="grp">18.57</td></tr>
-          <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">24.2</td><td class="grp">99.50</td><td class="grp">44.47</td></tr>
-          <tr><td class="q">FP4</td><td class="grp">28.0</td><td class="grp">98.47</td><td class="grp">41.33</td></tr>
-          <tr><td class="q">NF4</td><td class="grp">25.4</td><td class="grp">94.37</td><td class="grp">43.93</td></tr>
-        </tbody>
-      </table>
-    </section>
-
     <!-- 6 · One insight -->
     <section class="slide" id="slide-insight" data-title="One insight">
       <div class="slide-head">

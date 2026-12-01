@@ -280,30 +280,6 @@
       </table>
     </section>
 
-    <!-- 9 · Precision backdoor (NeuGo) -->
-    <section class="slide" id="slide-neugo" data-title="Precision backdoor">
-      <div class="slide-head">
-        <p class="kicker">Result</p>
-        <h2>Primary result: Precision</h2>
-      </div>
-      <table class="data-table lock-table wide-text">
-        <thead>
-          <tr>
-            <th rowspan="2">Inputs (VGG19-BN)</th>
-            <th colspan="2" class="grp">Top-1 differs between environments</th>
-          </tr>
-          <tr>
-            <th class="grp">Authors’ test<br>(eager / compiled, CPU / GPU, ONNX Runtime, OpenVINO)</th><th>GPU FP32 vs. FP16</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Authors’ trigger inputs</td><td class="grp">0 / 150</td><td>0 / 150</td></tr>
-          <tr><td>Clean seed images</td><td class="grp">0 / 150</td><td>0 / 150</td></tr>
-        </tbody>
-      </table>
-      <p class="answer center">Attack not reproduced with the authors’ code and inputs, so there is no defense result yet.</p>
-    </section>
-
   </main>
 
   <nav class="nav-controls" aria-label="Slide navigation">

@@ -438,13 +438,3 @@ td.no { color: var(--muted); }
 /* Result slide: flash whole blocks (no per-cell outlines) */
 #slide-break-gauss .lock-table .hl-now { box-shadow: none; }
 #slide-break-gauss .lock-table .hl-past { box-shadow: none; }
-
-/* slide-lock-kl: two stacked tables (flip, KL) */
-#slide-lock-kl .gauss-left { margin-top: 50px; }
-#slide-lock-kl .axis-panel { top: 12px; }
-#slide-lock-kl .tbl-cap { font-size: 17px; color: var(--muted); margin: 4px 0 4px; text-align: left; }
-#slide-lock-kl .lock-table td { font-size: 19px; padding: 2px 8px; line-height: 1.1; }
-#slide-lock-kl .lock-table td.model, #slide-lock-kl .lock-table td.q { font-size: 16px; }
-#slide-lock-kl .lock-table th { font-size: 15px; padding: 3px 8px; }
-#slide-lock-kl .lock-table .delta { font-size: 12px; }
-#slide-lock-kl .table-foot { font-size: 14px; margin-top: 4px; }

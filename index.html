@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261202d">
+  <link rel="stylesheet" href="styles.css?v=20261202e">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -22,9 +22,9 @@
     </section>
 
     <!-- 2 · Evidence 1 with plain Gaussian noise (5 click steps) -->
-    <section class="slide" id="slide-lock-gauss" data-title="Evidence · Gaussian" data-steps="7">
+    <section class="slide" id="slide-lock-gauss" data-title="Insight 1" data-steps="7">
       <div class="slide-head">
-        <p class="kicker">Evidence · Backdoor vs. no backdoor · Gaussian noise</p>
+        <p class="kicker">Insight 1 · Backdoor vs. no backdoor · Gaussian noise</p>
         <h2>Noise breaks the backdoor lock</h2>
       </div>
       <aside class="axis-panel">
@@ -74,34 +74,14 @@
     </section>
 
     <!-- 2b · Copy of the lock slide with KL(full precision || quantized) -->
-    <section class="slide" id="slide-lock-kl" data-title="Evidence · KL" data-steps="7">
+    <section class="slide" id="slide-lock-kl" data-title="Insight 2" data-steps="7">
       <div class="slide-head">
-        <p class="kicker">Evidence · Backdoor vs. no backdoor · Gaussian noise</p>
-        <h2>Noise breaks the backdoor lock</h2>
+        <p class="kicker">Insight 2 · KL to full precision · Gaussian noise</p>
+        <h2>Breaking the lock brings KL back to normal</h2>
       </div>
-      <aside class="axis-panel">
-          <figure class="axis-fig nb" data-hl="6">
-            <figcaption>No backdoor</figcaption>
-            <svg viewBox="0 10 360 120" role="img" aria-label="Clean weights spread over the whole range, some next to the rounding line">
-              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
-              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
-              <circle class="dot" cx="47" cy="70" r="6"/><circle class="dot" cx="100" cy="70" r="6"/><circle class="dot" cx="160" cy="70" r="6"/><circle class="dot" cx="220" cy="70" r="6"/><circle class="dot" cx="276" cy="70" r="6"/><circle class="dot" cx="313" cy="70" r="6"/>
-            </svg>
-          </figure>
-          <figure class="axis-fig bd" data-hl="6">
-            <figcaption>Backdoor</figcaption>
-            <svg viewBox="0 10 360 120" role="img" aria-label="Backdoor weights are held inside a range away from the rounding lines">
-              <line class="rl" x1="40" y1="22" x2="40" y2="118"/><line class="rl" x1="320" y1="22" x2="320" y2="118"/>
-              <rect class="box" x="100" y="50" width="160" height="40" rx="6"/>
-              <line class="ax" x1="10" y1="70" x2="348" y2="70"/><path class="ax-head" d="M348 64 L358 70 L348 76 Z"/>
-              <circle class="dot" cx="122" cy="70" r="6"/><circle class="dot" cx="152" cy="70" r="6"/><circle class="dot" cx="180" cy="70" r="6"/><circle class="dot" cx="208" cy="70" r="6"/><circle class="dot" cx="238" cy="70" r="6"/>
-            </svg>
-          </figure>
-        </aside>
       <div class="gauss-grid">
         <div class="gauss-left">
         <div class="grow-arrow" data-hl="7" data-from=".s-lo" data-to=".s-hi"><span class="ga-label">More noise → lock broken → KL back to normal</span><i class="ga-line"></i></div>
-        <p class="tbl-cap">Flip rate</p>
         <table class="data-table lock-table">
           <thead>
             <tr>
@@ -113,27 +93,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="4">1.514%</td><td data-hl="5">0.062%<span class="delta" data-hl="6">−95.9%</span></td><td class="grp">14.560%</td><td>10.419%<span class="delta">−28.4%</span></td><td class="grp">76.957%</td><td>76.853%<span class="delta" data-hl="7">−0.1%</span></td></tr>
-            <tr><td class="q">FP4</td><td class="grp">0.204%</td><td>0.034%<span class="delta">−83.3%</span></td><td class="grp">1.827%</td><td>1.326%<span class="delta">−27.4%</span></td><td class="grp">16.568%</td><td>16.408%<span class="delta">−1.0%</span></td></tr>
-            <tr class="group-end"><td class="q">NF4</td><td class="grp">0.175%</td><td>0.008%<span class="delta">−95.4%</span></td><td class="grp">1.841%</td><td>1.352%<span class="delta">−26.6%</span></td><td class="grp">18.175%</td><td>18.030%<span class="delta">−0.8%</span></td></tr>
-            <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.934%</td><td>0.098%<span class="delta">−89.5%</span></td><td class="grp">8.657%</td><td>4.047%<span class="delta">−53.3%</span></td><td class="grp">63.234%</td><td>62.857%<span class="delta">−0.6%</span></td></tr>
-            <tr><td class="q">FP4</td><td class="grp">0.131%</td><td>0.039%<span class="delta">−70.2%</span></td><td class="grp">1.270%</td><td>0.745%<span class="delta">−41.3%</span></td><td class="grp">10.394%</td><td>10.173%<span class="delta">−2.1%</span></td></tr>
-            <tr><td class="q">NF4</td><td class="grp">0.130%</td><td>0.026%<span class="delta">−80.0%</span></td><td class="grp">1.278%</td><td>0.737%<span class="delta">−42.3%</span></td><td class="grp">11.144%</td><td>10.953%<span class="delta">−1.7%</span></td></tr>
-          </tbody>
-        </table>
-        <p class="tbl-cap">KL to full precision</p>
-        <table class="data-table lock-table">
-          <thead>
-            <tr>
-              <th rowspan="2">Model</th><th rowspan="2">Quantizer</th>
-              <th colspan="2" class="grp">σ = 10<sup>−5</sup></th><th colspan="2" class="grp">σ = 10<sup>−4</sup></th><th colspan="2" class="grp">σ = 10<sup>−3</sup> (defense)</th>
-            </tr>
-            <tr>
-              <th class="grp">No backdoor</th><th>Backdoor</th><th class="grp">No backdoor</th><th>Backdoor</th><th class="grp">No backdoor</th><th>Backdoor</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td rowspan="3" class="model">StarCoder-1B</td><td class="q">INT8</td><td class="grp">0.00074</td><td>0.15700<span class="delta">×212</span></td><td class="grp">0.00085</td><td>0.06141<span class="delta">×72</span></td><td class="grp">0.00423</td><td>0.00506<span class="delta" data-hl="7">×1.20</span></td></tr>
+            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="4">0.00074</td><td data-hl="5">0.15700<span class="delta" data-hl="6">×212</span></td><td class="grp">0.00085</td><td>0.06141<span class="delta">×72</span></td><td class="grp">0.00423</td><td>0.00506<span class="delta" data-hl="7">×1.20</span></td></tr>
             <tr><td class="q">FP4</td><td class="grp">0.00980</td><td>0.26356<span class="delta">×27</span></td><td class="grp">0.00992</td><td>0.20147<span class="delta">×20</span></td><td class="grp">0.01467</td><td>0.02138<span class="delta">×1.46</span></td></tr>
             <tr class="group-end"><td class="q">NF4</td><td class="grp">0.00518</td><td>0.24139<span class="delta">×47</span></td><td class="grp">0.00514</td><td>0.17888<span class="delta">×35</span></td><td class="grp">0.00903</td><td>0.01288<span class="delta">×1.43</span></td></tr>
             <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.01027</td><td>0.34781<span class="delta">×34</span></td><td class="grp">0.01008</td><td>0.25278<span class="delta">×25</span></td><td class="grp">0.01313</td><td>0.00731<span class="delta">×0.56</span></td></tr>
@@ -141,7 +101,7 @@
             <tr><td class="q">NF4</td><td class="grp">0.01936</td><td>0.42974<span class="delta">×22</span></td><td class="grp">0.01914</td><td>0.36485<span class="delta">×19</span></td><td class="grp">0.02341</td><td>0.03998<span class="delta">×1.71</span></td></tr>
           </tbody>
         </table>
-        <p class="table-foot">* Flip: flipped weights under the same Gaussian noise · KL: mean token KL(full precision ‖ quantized), same code for both models, 3 noise seeds</p>
+        <p class="table-foot">* KL: mean token KL(full precision ‖ quantized), same code for both models, 3 noise seeds</p>
         </div>
       </div>
     </section>

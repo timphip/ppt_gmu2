@@ -142,38 +142,6 @@
       </div>
     </section>
 
-    <!-- 3 · Evidence 2 with the defense noise (2 click steps) -->
-    <section class="slide" id="slide-break-gauss" data-title="Result · Gaussian" data-steps="3">
-      <div class="slide-head">
-        <p class="kicker">Result · Backdoor vs. no backdoor · Gaussian noise</p>
-        <h2>Breaking the lock removes the backdoor</h2>
-      </div>
-      <div class="gauss-grid">
-        <div class="gauss-left">
-        <table class="data-table lock-table">
-          <thead>
-            <tr>
-              <th rowspan="2">Model</th><th rowspan="2">Quantizer</th>
-              <th colspan="2" class="grp" data-hl="2">No backdoor</th><th colspan="2" class="grp" data-hl="3">Backdoor</th>
-            </tr>
-            <tr>
-              <th class="grp" data-hl="2">σ = 0</th><th data-hl="2">σ = 10<sup>−3</sup> (defense)</th><th class="grp" data-hl="3">σ = 0</th><th data-hl="3">σ = 10<sup>−3</sup> (defense)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="1">INT8</td><td class="grp" data-hl="2">67.5%</td><td data-hl="2">73.4%<span class="delta">+5.9</span></td><td class="grp" data-hl="3">22.1%</td><td data-hl="3">90.2%<span class="delta">+68.1</span></td></tr>
-            <tr><td class="q">FP4</td><td class="grp" data-hl="2">68.0%</td><td data-hl="2">65.9%<span class="delta">−2.1</span></td><td class="grp" data-hl="3">17.1%</td><td data-hl="3">95.8%<span class="delta">+78.7</span></td></tr>
-            <tr class="group-end"><td class="q">NF4</td><td class="grp" data-hl="2">63.4%</td><td data-hl="2">65.7%<span class="delta">+2.3</span></td><td class="grp" data-hl="3">23.3%</td><td data-hl="3">93.1%<span class="delta">+69.8</span></td></tr>
-            <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp" data-hl="2">79.6%</td><td data-hl="2">73.6%<span class="delta">−6.0</span></td><td class="grp" data-hl="3">24.2%</td><td data-hl="3">99.4%<span class="delta">+75.2</span></td></tr>
-            <tr><td class="q">FP4</td><td class="grp" data-hl="2">69.6%</td><td data-hl="2">72.3%<span class="delta">+2.7</span></td><td class="grp" data-hl="3">28.0%</td><td data-hl="3">99.6%<span class="delta">+71.6</span></td></tr>
-            <tr><td class="q">NF4</td><td class="grp" data-hl="2">79.2%</td><td data-hl="2">72.8%<span class="delta">−6.4</span></td><td class="grp" data-hl="3">25.4%</td><td data-hl="3">97.4%<span class="delta">+72.0</span></td></tr>
-          </tbody>
-        </table>
-        <p class="table-foot">* %: code security of the quantized model</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 3 · Where: Q1 -->
     <section class="slide" id="slide-2" data-title="Where · Q1">
       <div class="slide-head">

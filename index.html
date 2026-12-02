@@ -137,7 +137,7 @@
             <tr><td class="q">NF4</td><td class="grp">0.03998</td><td>0.02504</td></tr>
           </tbody>
         </table>
-        <p class="kl-def"><span>Measured: KL( P<sub>FP, backdoor</sub> ‖ P<sub>Q, backdoor</sub> )</span><span>Predicted: ½ Σ<sub>i</sub> F<sub>i</sub> · δ<sub>i</sub><sup>2</sup></span></p>
+        <p class="kl-def"><span>Measured: KL( P<sub>FP, backdoor</sub> ‖ P<sub>Q, backdoor</sub> )</span><span>Predicted (second-order Taylor expansion of KL): ½ Σ<sub>i</sub> F<sub>i</sub> · δ<sub>i</sub><sup>2</sup></span></p>
         <p class="table-foot">F<sub>i</sub>: sensitivity of weight i (how much the output changes when it moves).</p>
         <p class="table-foot">δ<sub>i</sub>: how much weight i changed.</p>
         <p class="insight-goal" data-hl="3">Insight 3: We measured the KL between the full-precision backdoor model and the same backdoor model after adding noise and quantizing. We also predicted this KL with a formula, only from how much each weight moved and how sensitive the output is to each weight. They are almost the same. So noise only moves the model a tiny step, and this is why the functionality is kept.</p>

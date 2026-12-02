@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261202h">
+  <link rel="stylesheet" href="styles.css?v=20261202i">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -84,6 +84,7 @@
       <div class="gauss-grid">
         <div class="gauss-left">
         <div class="grow-arrow" data-hl="7" data-from=".s-lo" data-to=".s-hi"><span class="ga-label">More noise → lock broken → KL back to normal</span><i class="ga-line"></i></div>
+        <p class="kl-def"><span>No backdoor: KL( P<sub>FP, no backdoor</sub> ‖ P<sub>Q, no backdoor</sub> )</span><span>Backdoor: KL( P<sub>FP, backdoor</sub> ‖ P<sub>Q, backdoor</sub> )</span></p>
         <table class="data-table lock-table">
           <thead>
             <tr>
@@ -103,7 +104,7 @@
             <tr><td class="q">NF4</td><td class="grp">0.01936</td><td>0.42974<span class="delta">×22</span></td><td class="grp">0.01914</td><td>0.36485<span class="delta">×19</span></td><td class="grp">0.02341</td><td>0.03998<span class="delta">×1.71</span></td></tr>
           </tbody>
         </table>
-        <p class="table-foot">* KL: mean token KL(full precision ‖ quantized), same code for both models, 3 noise seeds</p>
+        <p class="table-foot">* FP: full-precision model · Q: the same model + noise, quantized · KL averaged over code tokens, same code for both models, 3 noise seeds</p>
         </div>
       </div>
       <p class="insight-goal" data-hl="7">Insight 2: Since KL divergence measures how far each quantized model's behavior is from its full-precision model, so if the flip rate are the same, the backdoor model behaviors almost the same as the non-backdoor model.</p>

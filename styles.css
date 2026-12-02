@@ -446,3 +446,5 @@ td.no { color: var(--muted); }
 #slide-lock-gauss .lock-table .delta { font-size: 14px; }
 #slide-lock-gauss .table-foot { font-size: 15px; margin-top: 4px; }
 #slide-lock-gauss .insight-goal { margin: 10px auto 0; padding: 8px 20px; font-size: 22px; }
+#slide-lock-gauss .insight-goal { visibility: hidden; }
+#slide-lock-gauss .insight-goal.hl-now, #slide-lock-gauss .insight-goal.hl-past { visibility: visible; }

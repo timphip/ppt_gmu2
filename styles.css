@@ -448,3 +448,12 @@ td.no { color: var(--muted); }
 #slide-lock-gauss .insight-goal { margin: 10px auto 0; padding: 8px 20px; font-size: 22px; }
 #slide-lock-gauss .insight-goal { visibility: hidden; }
 #slide-lock-gauss .insight-goal.hl-now, #slide-lock-gauss .insight-goal.hl-past { visibility: visible; }
+
+/* slide-lock-kl: same smaller table + red lines as Insight 1 */
+#slide-lock-kl .lock-table td { font-size: 23px; padding: 6px 10px; }
+#slide-lock-kl .lock-table td.model, #slide-lock-kl .lock-table td.q { font-size: 19px; }
+#slide-lock-kl .lock-table th { font-size: 18px; padding: 5px 10px; }
+#slide-lock-kl .lock-table .delta { font-size: 14px; }
+#slide-lock-kl .table-foot { font-size: 15px; margin-top: 4px; }
+#slide-lock-kl .insight-goal { margin: 10px auto 0; padding: 8px 20px; font-size: 22px; visibility: hidden; }
+#slide-lock-kl .insight-goal.hl-now, #slide-lock-kl .insight-goal.hl-past { visibility: visible; }

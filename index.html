@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261202g">
+  <link rel="stylesheet" href="styles.css?v=20261202h">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -76,7 +76,7 @@
     </section>
 
     <!-- 2b · Copy of the lock slide with KL(full precision || quantized) -->
-    <section class="slide" id="slide-lock-kl" data-title="Insight 2" data-steps="7">
+    <section class="slide" id="slide-lock-kl" data-title="Insight 2" data-steps="8">
       <div class="slide-head">
         <p class="kicker">Insight 2</p>
         <h2>Same flip rate → behaves like a benign model</h2>
@@ -106,6 +106,8 @@
         <p class="table-foot">* KL: mean token KL(full precision ‖ quantized), same code for both models, 3 noise seeds</p>
         </div>
       </div>
+      <p class="insight-goal" data-hl="7">Insight 2: We use KL divergence to measure how far each quantized model is from its full-precision model. With the same flip rate, the backdoor model behaves almost the same as the non-backdoor model.</p>
+      <p class="insight-goal" data-hl="8">Question: Adding random noise makes the model behave like a benign model. Does it keep the functionality?</p>
     </section>
 
     <!-- 3 · Evidence 2 with the defense noise (2 click steps) -->

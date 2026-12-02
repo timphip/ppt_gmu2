@@ -365,7 +365,7 @@ td.no { color: var(--muted); }
 .stepper li.hl-now, .stepper li.hl-past { color: var(--text); border-color: var(--red); }
 .stepper li.hl-now b, .stepper li.hl-past b { color: var(--red); }
 .gauss-grid { display: grid; grid-template-columns: 1fr 370px; gap: 28px; align-items: center; }
-#slide-lock-gauss .lock-table td, #slide-lock-gauss .lock-table th { transition: background .2s; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table td, :is(#slide-lock-gauss, #slide-lock-kl) .lock-table th { transition: background .2s; }
 @keyframes hlflash {
   0%, 100% { background: rgba(224, 103, 106, .10); box-shadow: inset 0 0 0 2px var(--red); }
   50% { background: rgba(224, 103, 106, .48); box-shadow: inset 0 0 0 3px var(--red); }
@@ -395,21 +395,21 @@ td.no { color: var(--muted); }
 .axis-note { margin: 0; font-size: 14px; color: var(--dim); text-align: center; }
 .table-foot { margin: 10px 0 0; font-size: 17px; color: var(--dim); }
 /* Gaussian lock slide v2: figures top-right, full-width table, larger non-bold numbers */
-#slide-lock-gauss .gauss-grid { display: block; }
-#slide-lock-gauss .axis-panel { position: absolute; top: 46px; right: 86px; flex-direction: row; gap: 18px; }
-#slide-lock-gauss .axis-fig { width: 330px; padding: 8px 12px; }
-#slide-lock-gauss .lock-table { width: 100%; }
-#slide-lock-gauss .lock-table td { font-size: 30px; font-weight: 400; padding: 13px 10px; }
-#slide-lock-gauss .lock-table td.model, #slide-lock-gauss .lock-table td.q { font-size: 22px; }
-#slide-lock-gauss .lock-table th { font-size: 21px; }
-#slide-lock-gauss .lock-table .delta { font-size: 17px; }
-#slide-lock-gauss .table-foot { font-size: 18px; }
-#slide-lock-gauss .axis-fig { width: 250px; padding: 6px 10px 2px; }
-#slide-lock-gauss .axis-fig figcaption { font-size: 17px; text-align: center; color: var(--muted); }
-#slide-lock-gauss .lock-table .delta[data-hl] { width: fit-content; margin: 2px auto 0; padding: 0 6px; border-radius: 4px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .gauss-grid { display: block; }
+:is(#slide-lock-gauss, #slide-lock-kl) .axis-panel { position: absolute; top: 46px; right: 86px; flex-direction: row; gap: 18px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .axis-fig { width: 330px; padding: 8px 12px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table { width: 100%; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table td { font-size: 30px; font-weight: 400; padding: 13px 10px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table td.model, :is(#slide-lock-gauss, #slide-lock-kl) .lock-table td.q { font-size: 22px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table th { font-size: 21px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table .delta { font-size: 17px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .table-foot { font-size: 18px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .axis-fig { width: 250px; padding: 6px 10px 2px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .axis-fig figcaption { font-size: 17px; text-align: center; color: var(--muted); }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table .delta[data-hl] { width: fit-content; margin: 2px auto 0; padding: 0 6px; border-radius: 4px; }
 @keyframes textflash { 0%, 100% { color: var(--red); opacity: 1; } 50% { color: var(--red); opacity: .25; } }
-#slide-lock-gauss .lock-table .delta.hl-now, #slide-lock-gauss .lock-table .delta.hl-past { background: none; box-shadow: none; padding: 0; }
-#slide-lock-gauss .lock-table .delta.hl-now { color: var(--red); animation: textflash .8s ease-in-out 4; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table .delta.hl-now, :is(#slide-lock-gauss, #slide-lock-kl) .lock-table .delta.hl-past { background: none; box-shadow: none; padding: 0; }
+:is(#slide-lock-gauss, #slide-lock-kl) .lock-table .delta.hl-now { color: var(--red); animation: textflash .8s ease-in-out 4; }
 /* Evidence 2 Gaussian slide: same look as the lock slide; change values flash as red text */
 #slide-break-gauss .gauss-grid { display: block; }
 #slide-break-gauss .lock-table { width: 100%; }
@@ -421,15 +421,15 @@ td.no { color: var(--muted); }
 #slide-break-gauss .lock-table .delta.hl-now, #slide-break-gauss .lock-table .delta.hl-past { background: none; box-shadow: none; padding: 0; }
 #slide-break-gauss .lock-table .delta.hl-now { color: var(--red); animation: textflash .8s ease-in-out 4; }
 /* Lock slide step 7: arrow grows left to right over the sigma columns */
-#slide-lock-gauss .gauss-left { position: relative; margin-top: 58px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .gauss-left { position: relative; margin-top: 58px; }
 .grow-arrow { position: absolute; top: -50px; height: 44px; visibility: hidden; clip-path: inset(0 100% 0 0); }
 .grow-arrow .ga-label { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 20px; color: var(--red); white-space: nowrap; }
 .grow-arrow .ga-line { position: absolute; left: 0; right: 14px; bottom: 6px; height: 3px; background: var(--red); }
 .grow-arrow .ga-line::after { content: ""; position: absolute; right: -14px; top: -7px; border-left: 16px solid var(--red); border-top: 8.5px solid transparent; border-bottom: 8.5px solid transparent; }
 @keyframes arrowgrow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-#slide-lock-gauss .grow-arrow.hl-now, #slide-lock-gauss .grow-arrow.hl-past { visibility: visible; background: none; box-shadow: none; clip-path: inset(0 0 0 0); }
-#slide-lock-gauss .grow-arrow.hl-now { animation: arrowgrow 2.2s ease-out 1 both; }
-#slide-lock-gauss .gauss-left { margin-top: 50px; }
+:is(#slide-lock-gauss, #slide-lock-kl) .grow-arrow.hl-now, :is(#slide-lock-gauss, #slide-lock-kl) .grow-arrow.hl-past { visibility: visible; background: none; box-shadow: none; clip-path: inset(0 0 0 0); }
+:is(#slide-lock-gauss, #slide-lock-kl) .grow-arrow.hl-now { animation: arrowgrow 2.2s ease-out 1 both; }
+:is(#slide-lock-gauss, #slide-lock-kl) .gauss-left { margin-top: 50px; }
 
 /* Insight slide: R (rotate weights) vs t (lower bias) */
 .fix.r { border-color: var(--blue); background: #1f3b54; color: #cfe6fb; }
@@ -438,3 +438,13 @@ td.no { color: var(--muted); }
 /* Result slide: flash whole blocks (no per-cell outlines) */
 #slide-break-gauss .lock-table .hl-now { box-shadow: none; }
 #slide-break-gauss .lock-table .hl-past { box-shadow: none; }
+
+/* slide-lock-kl: two stacked tables (flip, KL) */
+#slide-lock-kl .gauss-left { margin-top: 50px; }
+#slide-lock-kl .axis-panel { top: 12px; }
+#slide-lock-kl .tbl-cap { font-size: 17px; color: var(--muted); margin: 4px 0 4px; text-align: left; }
+#slide-lock-kl .lock-table td { font-size: 19px; padding: 2px 8px; line-height: 1.1; }
+#slide-lock-kl .lock-table td.model, #slide-lock-kl .lock-table td.q { font-size: 16px; }
+#slide-lock-kl .lock-table th { font-size: 15px; padding: 3px 8px; }
+#slide-lock-kl .lock-table .delta { font-size: 12px; }
+#slide-lock-kl .table-foot { font-size: 14px; margin-top: 4px; }

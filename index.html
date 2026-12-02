@@ -112,7 +112,7 @@
     </section>
 
     <!-- 2c · Insight 3: why functionality is kept (backdoor model, sigma = 1e-3) -->
-    <section class="slide" id="slide-func" data-title="Insight 3">
+    <section class="slide" id="slide-func" data-title="Insight 3" data-steps="3">
       <div class="slide-head">
         <p class="kicker">Insight 3</p>
         <h2>Why noise keeps the functionality</h2>
@@ -122,14 +122,14 @@
           <thead>
             <tr>
               <th rowspan="2">Model</th><th rowspan="2">Quantizer</th>
-              <th colspan="2" class="grp">Backdoor model, σ = 10<sup>−3</sup> (defense)</th>
+              <th colspan="2" class="grp" data-hl="3">Backdoor model, σ = 10<sup>−3</sup> (defense)</th>
             </tr>
             <tr>
               <th class="grp">Measured KL</th><th>Predicted KL (second-order)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td rowspan="3" class="model">StarCoder-1B</td><td class="q">INT8</td><td class="grp">0.00506</td><td class="no">—</td></tr>
+            <tr><td rowspan="3" class="model" data-hl="1">StarCoder-1B</td><td class="q" data-hl="2">INT8</td><td class="grp" data-hl="3">0.00506</td><td class="no">—</td></tr>
             <tr><td class="q">FP4</td><td class="grp">0.02138</td><td class="no">—</td></tr>
             <tr class="group-end"><td class="q">NF4</td><td class="grp">0.01288</td><td class="no">—</td></tr>
             <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.00731</td><td class="no">—</td></tr>

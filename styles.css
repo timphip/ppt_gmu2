@@ -466,6 +466,8 @@ td.no { color: var(--muted); }
 #slide-func .lock-table td { font-size: 28px; font-weight: 400; padding: 10px; }
 #slide-func .lock-table td.model, #slide-func .lock-table td.q { font-size: 22px; }
 #slide-func .lock-table th { font-size: 20px; padding: 8px 10px; }
-#slide-func .kl-def { display: flex; justify-content: flex-start; gap: 40px; margin: 6px 0 0; font-size: 15px; color: var(--dim); }
+#slide-func .kl-def { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 0; font-size: 15px; color: var(--dim); }
 #slide-func .kl-def sub, #slide-func .table-foot sub { font-size: 10px; }
-#slide-func .table-foot { font-size: 15px; margin-top: 4px; }
+#slide-func .table-foot { font-size: 15px; margin-top: 2px; }
+#slide-func .insight-goal { margin: 10px auto 0; padding: 8px 20px; font-size: 22px; visibility: hidden; }
+#slide-func .insight-goal.hl-now, #slide-func .insight-goal.hl-past { visibility: visible; }

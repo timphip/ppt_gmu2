@@ -457,5 +457,5 @@ td.no { color: var(--muted); }
 #slide-lock-kl .table-foot { font-size: 15px; margin-top: 4px; }
 #slide-lock-kl .insight-goal { margin: 10px auto 0; padding: 8px 20px; font-size: 22px; visibility: hidden; }
 #slide-lock-kl .insight-goal.hl-now, #slide-lock-kl .insight-goal.hl-past { visibility: visible; }
-#slide-lock-kl .kl-def { display: flex; justify-content: center; gap: 60px; margin: 6px 0 0; font-size: 20px; color: var(--muted); }
-#slide-lock-kl .kl-def sub { font-size: 13px; }
+#slide-lock-kl .kl-def { display: flex; justify-content: flex-start; gap: 40px; margin: 4px 0 0; font-size: 15px; color: var(--dim); }
+#slide-lock-kl .kl-def sub { font-size: 10px; }

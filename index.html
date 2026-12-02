@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261202j">
+  <link rel="stylesheet" href="styles.css?v=20261202k">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -104,7 +104,7 @@
           </tbody>
         </table>
         <p class="kl-def"><span>No backdoor: KL( P<sub>FP, no backdoor</sub> ‖ P<sub>Q, no backdoor</sub> )</span><span>Backdoor: KL( P<sub>FP, backdoor</sub> ‖ P<sub>Q, backdoor</sub> )</span></p>
-        <p class="table-foot">* FP: full-precision model · Q: the same model + noise, quantized · KL averaged over code tokens, same code for both models, 3 noise seeds</p>
+        <p class="table-foot">* FP: full-precision model. Q: the model after adding noise and quantizing.</p>
         </div>
       </div>
       <p class="insight-goal" data-hl="7">Insight 2: Since KL divergence measures how far each quantized model's behavior is from its full-precision model, so if the flip rate are the same, the backdoor model behaviors almost the same as the non-backdoor model.</p>

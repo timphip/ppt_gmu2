@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1f2122">
   <title>Defense Inconsistency Attack</title>
-  <link rel="stylesheet" href="styles.css?v=20261202k">
+  <link rel="stylesheet" href="styles.css?v=20261202l">
 </head>
 <body>
   <header class="topbar" aria-label="Presentation controls">
@@ -109,6 +109,37 @@
       </div>
       <p class="insight-goal" data-hl="7">Insight 2: Since KL divergence measures how far each quantized model's behavior is from its full-precision model, so if the flip rate are the same, the backdoor model behaviors almost the same as the non-backdoor model.</p>
       <p class="insight-goal" data-hl="8">Question: Adding random noise makes the model behave like a benign model. Does it keep the functionality?</p>
+    </section>
+
+    <!-- 2c · Insight 3: why functionality is kept (backdoor model, sigma = 1e-3) -->
+    <section class="slide" id="slide-func" data-title="Insight 3">
+      <div class="slide-head">
+        <p class="kicker">Insight 3</p>
+        <h2>Why noise keeps the functionality</h2>
+      </div>
+      <div class="func-body">
+        <table class="data-table lock-table">
+          <thead>
+            <tr>
+              <th rowspan="2">Model</th><th rowspan="2">Quantizer</th>
+              <th colspan="2" class="grp">Backdoor model, σ = 10<sup>−3</sup> (defense)</th>
+            </tr>
+            <tr>
+              <th class="grp">Measured KL</th><th>Predicted KL (second-order)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="3" class="model">StarCoder-1B</td><td class="q">INT8</td><td class="grp">0.00506</td><td class="no">—</td></tr>
+            <tr><td class="q">FP4</td><td class="grp">0.02138</td><td class="no">—</td></tr>
+            <tr class="group-end"><td class="q">NF4</td><td class="grp">0.01288</td><td class="no">—</td></tr>
+            <tr><td rowspan="3" class="model">Phi-2-2.7B</td><td class="q">INT8</td><td class="grp">0.00731</td><td class="no">—</td></tr>
+            <tr><td class="q">FP4</td><td class="grp">0.05996</td><td class="no">—</td></tr>
+            <tr><td class="q">NF4</td><td class="grp">0.03998</td><td class="no">—</td></tr>
+          </tbody>
+        </table>
+        <p class="kl-def"><span>Measured: KL( P<sub>FP, backdoor</sub> ‖ P<sub>Q, backdoor</sub> )</span><span>Predicted: ½ Σ<sub>i</sub> F<sub>i</sub> · δ<sub>i</sub><sup>2</sup></span></p>
+        <p class="table-foot">* F<sub>i</sub>: sensitivity of weight i (how much the output changes when it moves). δ<sub>i</sub>: how much weight i changed. —: not measured yet.</p>
+      </div>
     </section>
 
     <!-- 3 · Evidence 2 with the defense noise (2 click steps) -->

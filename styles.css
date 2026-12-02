@@ -459,3 +459,13 @@ td.no { color: var(--muted); }
 #slide-lock-kl .insight-goal.hl-now, #slide-lock-kl .insight-goal.hl-past { visibility: visible; }
 #slide-lock-kl .kl-def { display: flex; justify-content: flex-start; gap: 40px; margin: 4px 0 0; font-size: 15px; color: var(--dim); }
 #slide-lock-kl .kl-def sub { font-size: 10px; }
+
+/* slide-func: Insight 3 table (measured vs predicted KL) */
+#slide-func .func-body { margin-top: 40px; }
+#slide-func .lock-table { width: 100%; }
+#slide-func .lock-table td { font-size: 28px; font-weight: 400; padding: 10px; }
+#slide-func .lock-table td.model, #slide-func .lock-table td.q { font-size: 22px; }
+#slide-func .lock-table th { font-size: 20px; padding: 8px 10px; }
+#slide-func .kl-def { display: flex; justify-content: flex-start; gap: 40px; margin: 6px 0 0; font-size: 15px; color: var(--dim); }
+#slide-func .kl-def sub, #slide-func .table-foot sub { font-size: 10px; }
+#slide-func .table-foot { font-size: 15px; margin-top: 4px; }
